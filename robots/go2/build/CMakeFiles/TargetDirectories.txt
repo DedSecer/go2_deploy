@@ -1,0 +1,4 @@
+/home/dedsecer/deploy/robots/go2/build/CMakeFiles/go2_controller_lib.dir
+/home/dedsecer/deploy/robots/go2/build/CMakeFiles/go2_ctrl.dir
+/home/dedsecer/deploy/robots/go2/build/CMakeFiles/edit_cache.dir
+/home/dedsecer/deploy/robots/go2/build/CMakeFiles/rebuild_cache.dir
