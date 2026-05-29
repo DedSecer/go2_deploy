@@ -18,3 +18,19 @@ FSM:
       height: 0.30534
       normalization_mean: 0.30
       normalization_std: 0.10
+    tcn_leg_probe:
+      enabled: false
+      model_path: exported/tcn_leg_length.onnx
+      history_length: 30
+      raw_obs_dim: 45
+      input_from_policy_obs_without_last_dim: true
+      output_leg_order: [FR, FL, RR, RL]
+      expected_leg_lengths: [0.42, 0.42, 0.42, 0.42]
+      expected_target_height: 0.30534
+      log_interval_steps: 50
+      csv_path: /tmp/tcn_leg_probe.csv
+      clamp:
+        leg_min: 0.25
+        leg_max: 0.60
+        height_min: 0.20
+        height_max: 0.45
