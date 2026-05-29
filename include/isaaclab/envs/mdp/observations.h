@@ -7,6 +7,7 @@
 #include "FSM/FSMState.h"
 #include <map>
 #include <deque>
+#include <cmath>
 
 namespace isaaclab
 {
@@ -222,6 +223,27 @@ REGISTER_OBSERVATION(last_action_history)
     auto current = last_action(env);
     int hl = env->cfg["observations"]["last_action_history"]["params"]["history_length"].as<int>(15);
     return _history_detail::update_and_get(env, "last_action_history", current, hl);
+}
+
+REGISTER_OBSERVATION(target_height)
+{
+    auto cfg = param::config["FSM"]["Velocity"]["target_height"];
+
+    if (cfg["normalized_height"].IsDefined())
+    {
+        return std::vector<float>{cfg["normalized_height"].as<float>()};
+    }
+
+    float height = cfg["height"].as<float>(0.30534f);
+    float normalization_mean = cfg["normalization_mean"].as<float>(0.30f);
+    float normalization_std = cfg["normalization_std"].as<float>(0.10f);
+    if (std::abs(normalization_std) < 1e-6f)
+    {
+        normalization_mean = 0.30f;
+        normalization_std = 0.10f;
+    }
+
+    return std::vector<float>{(height - normalization_mean) / normalization_std};
 }
 
 } // namespace mdp

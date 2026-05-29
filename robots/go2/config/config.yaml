@@ -14,4 +14,7 @@ FSM:
   Velocity:
     policy_dir: /home/dedsecer/deploy
     control_source: joystick
-    
+    target_height:
+      height: 0.30534
+      normalization_mean: 0.30
+      normalization_std: 0.10
